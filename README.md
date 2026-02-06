@@ -1,70 +1,135 @@
-# Getting Started with Create React App
+# Weather App
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A full-stack weather application with a React frontend and Node.js/Express backend.
 
-## Available Scripts
+## Project Structure
 
-In the project directory, you can run:
+```
+weather_app/
+├── backend/              # Express.js backend API
+│   ├── server.js         # Main server file
+│   ├── models/           # MongoDB schemas
+│   │   ├── User.js
+│   │   └── Weather.js
+│   ├── routes/           # API routes
+│   │   ├── userRoutes.js
+│   │   └── weatherRoutes.js
+│   └── package.json
+├── src/                  # React frontend
+│   ├── App.js           # Main React component
+│   ├── index.js         # Entry point
+│   ├── styles.css       # Application styles
+│   └── components/      # React components
+│       ├── Register.js
+│       └── Weather.js
+├── package.json         # Frontend dependencies
+└── README.md
+```
+
+## Features
+
+- User authentication and registration
+- Real-time weather data display
+- MongoDB database integration
+- RESTful API backend
+- React-based responsive UI
+- Cross-origin resource sharing (CORS) enabled
+
+## Prerequisites
+
+- Node.js (v14 or higher)
+- npm (v6 or higher)
+- MongoDB (running locally on port 27017)
+
+## Installation
+
+### Frontend Setup
+```bash
+npm install
+```
+
+### Backend Setup
+```bash
+cd backend
+npm install
+cd ..
+```
+
+## Running the Application
+
+### Start Backend Server
+```bash
+cd backend
+npm start
+```
+The backend will run on `http://localhost:5000`
+
+### Start Frontend (in a new terminal)
+```bash
+npm start
+```
+The frontend will run on `http://localhost:3000`
+
+## Available Frontend Scripts
 
 ### `npm start`
-
-Runs the app in the development mode.\
+Runs the app in development mode.  
 Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+### `npm run build`
+Builds the app for production to the `build` folder.
 
 ### `npm test`
+Launches the test runner in interactive watch mode.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Backend Routes
 
-### `npm run build`
+### User Routes (`/api/users`)
+- `POST /register` - Register a new user
+- `POST /login` - User login
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### Weather Routes (`/api/weather`)
+- `GET /` - Get weather data
+- `POST /` - Add weather information
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Database Models
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### User Schema
+- Email
+- Password (hashed with bcrypt)
+- Created timestamp
 
-### `npm run eject`
+### Weather Schema
+- Location
+- Temperature
+- Conditions
+- Humidity
+- Wind speed
+- User reference
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Technologies Used
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+### Frontend
+- React 18.3.1
+- React Router 6.28.0
+- Axios for API calls
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+### Backend
+- Express.js 4.21.1
+- MongoDB with Mongoose 8.8.2
+- Bcrypt for password hashing
+- CORS for cross-origin requests
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## Configuration
 
-## Learn More
+### MongoDB Connection
+- Default connection: `mongodb://localhost:27017/weatherApp`
+- Update in `backend/server.js` if using a different MongoDB instance
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## License
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+ISC
 
-### Code Splitting
+## Author
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Prajan
